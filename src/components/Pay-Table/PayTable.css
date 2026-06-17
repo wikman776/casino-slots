@@ -1,0 +1,46 @@
+.payTable {
+  position: absolute;
+  left: 25px;
+  top: 13px;
+  width: 334px;
+  height: 661px;
+  padding: 12px;
+
+  background-color: #6370c2; 
+  border: 2px solid #1f265f;
+  color: white;
+}
+
+.payRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.paySymbols img,
+.emptySymbol {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.paySymbols {
+  display: flex;
+  align-items: center;
+}
+
+.payTableContainer {
+  position: absolute;
+  left: 50px;
+  top: 70px;
+  width: 220px;
+}
+
+.payTableHeader {
+  font-size: 20px;
+  text-align: center;
+  margin: 0 0 8px 0;
+}

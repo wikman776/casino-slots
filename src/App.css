@@ -1,0 +1,217 @@
+#header {
+  position: absolute;
+  top: 10px;
+  left: 500px;
+  color: white;
+}
+.gameContainer {
+  width: 980px;
+  height: 700px;
+  margin: 0 auto;
+  padding: 0;
+
+  background-image: url('./assets/background.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  position: relative;/*gör så att du sedan kan placera bilder relativt till den här med "absolute"*/
+
+  /* background-color: #6370c2; 
+  border: 2px solid #1f265f; */
+}
+body {
+  font-family: 'joystix-monospace';
+}
+@font-face {
+  font-family: 'joystix-monospace';
+  src: url('./assets/fonts/joystix-monospace.ttf') format('truetype');
+}
+
+/*-------------------*/
+/*-------Reels-------*/
+/*-------------------*/
+.reels {
+  display: flex;
+  gap: 35px;
+
+  position: absolute;
+  top: 160px;
+  left: 403px;
+}
+.reel {
+  background-image: url('./assets/reels/background.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+
+  width: 155px;
+  height: 262px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+}
+.symbolImage {
+  width: 100px;
+  height: 90px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+/*------------------------------*/
+/*-------Resultat Showers-------*/
+/*------------------------------*/
+.resultShower{
+background-image: url('./assets/buttons/displayWindow.png');
+  
+  position: absolute;
+  
+  width: 200px;
+  height: 50px;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+}
+.credits {
+  top: 80px;
+  left: 720px;
+}
+.resultMsg{
+  top: 80px;
+  left: 420px;
+  font-size: 20px;
+}
+
+/*-------------------------------*/
+/*-------Player kontroller-------*/
+/*-------------------------------*/
+.controlsArea {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 30px;
+}
+.betControls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  position: absolute;
+  top: 455px;
+  left: 400px;
+}
+.betButton {
+  width: 100px;
+  height: 40px;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  border: none;
+
+  background-image: url('./assets/buttons/blank.png');
+
+  color: rgb(0, 0, 0);
+  font-weight: bold;
+  font-size: 18px;
+  font-family: 'joystix-monospace';
+}
+.betButton:hover {
+  filter: brightness(1.2);
+}
+.betButton:active {
+  filter: brightness(0.8);
+  /* transform: translateY(2px); */
+}
+.decreaseBetBtn{
+  background-image: url('./assets/buttons/decrease.png');
+}
+.inceaseBetBtn {
+   background-image: url('./assets/buttons/increase.png');
+}
+.betDisplay {
+  background-image: url('./assets/buttons/displayWindow.png');
+
+  width: 100px;
+  height: 40px;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+
+  color: white;
+  font-weight: bold;
+  font-size: 34px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+}
+.spinBtn {
+  position: absolute;
+  top: 460px;
+  left: 775px;
+}
+
+/*-------------------------------*/
+/*---------Mobil Version---------*/
+/*-------------------------------*/
+/* Mobil */
+@media (max-width: 480px) {
+
+  body {
+    margin: 0;
+  }
+
+  .gameContainer {
+    margin: 0;
+    transform: scale(0.38);
+    transform-origin: top left;
+  }
+}
+/* Stor mobil */
+@media (min-width: 481px) and (max-width: 767px) {
+
+  body {
+    margin: 0;
+  }
+
+  .gameContainer {
+    margin: 0;
+    transform: scale(0.5);
+    transform-origin: top left;
+  }
+}
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  body {
+    margin: 0;
+  }
+
+  .gameContainer {
+    margin: 0;
+    transform: scale(0.75);
+    transform-origin: top left;
+  }
+}
