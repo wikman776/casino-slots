@@ -21,6 +21,7 @@ function App() {
   const [message, setMessage] = useState('') //meddelandet som berättar ifall du vunnit eller inte
   const [credits, setCredits] = useState(100) 
   const [bet, setBet] = useState(1) 
+  const [isSpinning, setIsSpinning] = useState(false) //state för att hålla koll på ifall reelsen spinnar
 
   function getRandomSymbol() {
     //random ger random number från 0 till 1, sedan multiplicerar man det med symbol arrayens length
@@ -51,14 +52,21 @@ function App() {
 
   function minBet() { setBet(1) }
 
-  function playWinSound() { const audio = new Audio(winSound); audio.play()}
+  function playWinSound() { const audio = new Audio(winSound); audio.play()} 
+
   function spin() {
+
+  if (isSpinning) return
 
   if (credits < bet) { setMessage('Not enough credits!'); return }
 
-  const newReels = [ getRandomReel(), getRandomReel(), getRandomReel()]
+  setIsSpinning(true)
+  setMessage('Spinning...')
+
+  setTimeout(() => { const newReels = [getRandomReel(), getRandomReel(), getRandomReel()] 
   setReels(newReels)
-  const middleSymbols = [ newReels[0][1], newReels[1][1], newReels[2][1] ]
+
+  const middleSymbols = [newReels[0][1], newReels[1][1], newReels[2][1]]
   const winningRow = getWinningRow(middleSymbols)
 
   if (winningRow) {
@@ -71,7 +79,10 @@ function App() {
     setCredits(credits - bet)
     setMessage(`Try again! -${bet} credits`)
   }
-  }
+  setIsSpinning(false)
+}, 800)
+}
+  
 
   //return är det som du vill att skall visas på skärmen. "state in -> UI out"
   //man använder className istället för class i react
@@ -85,7 +96,7 @@ function App() {
       <p className="resultShower credits">Credits: {credits}</p>
       <p className="resultShower resultMsg">{message}</p>
       
-      <div className="reels">
+      <div className={`reels ${isSpinning ? 'spinning' : ''}`}>
       {reels.map((reel, reelIndex) => (
         <div className="reel" key={reelIndex}>
 
@@ -104,14 +115,14 @@ function App() {
       <div className="controlsArea"> 
 
       <div className="betControls">
-      <button className="betButton" onClick={maxBet}>MAX</button>
-      <button className="betButton inceaseBetBtn" onClick={increaseBet}></button>
+      <button className="betButton" onClick={maxBet} disabled={isSpinning}>MAX</button>
+      <button className="betButton inceaseBetBtn" onClick={increaseBet} disabled={isSpinning}></button>
       <p className="betDisplay">{bet}</p>
-      <button className="betButton decreaseBetBtn" onClick={decreaseBet}></button>
-      <button className="betButton" onClick={minBet}>MIN</button>
+      <button className="betButton decreaseBetBtn" onClick={decreaseBet} disabled={isSpinning}></button>
+      <button className="betButton" onClick={minBet} disabled={isSpinning}>MIN</button>
       </div>
 
-      <button className="betButton spinBtn" onClick={spin}>Spin</button>
+      <button className="betButton spinBtn" onClick={spin} disabled={isSpinning}>Spin</button>
       </div>
 
       </div>
